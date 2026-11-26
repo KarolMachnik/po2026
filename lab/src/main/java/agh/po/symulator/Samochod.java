@@ -8,9 +8,9 @@ public class Samochod {
     protected Pozycja pozycja;
 
     public Samochod() {
-        this.silnik = new Silnik("Fiat", "1.2", 6000);
-        this.skrzynia = new SkrzyniaBiegow("Fiat", "M5", 5);
-        this.sprzeglo = new Sprzeglo("Valeo", "S1");
+        this.silnik = new Silnik("Toyota", "2.0", 6000);
+        this.sprzeglo = new Sprzeglo("Corolla", "S1");
+        this.skrzynia = new SkrzyniaBiegow("Toyota", "M5", 5, sprzeglo);
         this.pozycja = new Pozycja();
     }
 
@@ -27,11 +27,7 @@ public class Samochod {
     }
 
     boolean zmienBieg(int bieg) {
-        if (!sprzeglo.isWcisniete()) {
-            return false;
-        }
-        skrzynia.zmienBieg(bieg);
-        return skrzynia.getAktualnyBieg() == bieg;
+        return skrzynia.zmienBieg(bieg);
     }
 
     void dodajGazu(int obroty) {
