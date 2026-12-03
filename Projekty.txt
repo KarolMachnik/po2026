@@ -33,7 +33,7 @@ Kategoria B: Tematy bardziej techniczne (sieci, systemy, niższy poziom)
 12) Rozproszony Czat Klient-Serwer: Komunikacja wielu klientów przez gniazda sieciowe, pokoje rozmów, obsługa rozłączeń i historii wiadomości.
 Hubert Czajkowski, Bartłomiej Kupiec 
 13) Symulator Sieci Komputerowej: Model węzłów i łączy, implementacja prostego algorytmu routingu (np. najkrótsza ścieżka) i wizualizacja przepływu pakietów.
-
+Szymon Maciaszek, Wit Dzikowski 
 14) Mini Baza Danych typu Key-Value Store: Przechowywanie danych klucz-wartość z indeksowaniem, zapisem trwałym do pliku (Write-Ahead Log) i prostym językiem zapytań.
 
 15) System Kolejkowania Zadań (Task Scheduler): Kolejka zadań z priorytetami, pula wątków roboczych (worker threads) i obsługa zależności między zadaniami.
@@ -111,3 +111,6 @@ Komunikator tekstowy klient-serwer z szyfrowaniem wiadomości z wykorzystaniem R
 
 51) Anonimowy czat wykładowy - anonimowe zadawanie pytań wykładowcy, ankieta poziomu zrozumienia
 Kamil Gawęda, Jakub Czupryna
+
+52) Symulator Lotniska Kraków - Balice
+Wojciech Młynarczyk, Wojciech Trzyna
