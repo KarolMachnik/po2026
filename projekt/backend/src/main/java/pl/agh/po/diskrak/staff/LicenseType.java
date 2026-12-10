@@ -1,4 +1,7 @@
-package pl.agh.po.diskrak.network;
+package pl.agh.po.diskrak.staff;
 
-// tutaj się da ewentualny import
-
+public enum LicenseType {
+    TRAM,
+    BUS,
+    ARTICULATED_BUS
+}

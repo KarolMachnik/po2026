@@ -1,6 +1,4 @@
-package pl.agh.po.diskrak.network;
-
-// tutaj się da ewentualny import
+package pl.agh.po.diskrak.staff.trait;
 
 public class EcoDriverTrait implements DriverTrait {
 
@@ -11,7 +9,7 @@ public class EcoDriverTrait implements DriverTrait {
 
     @Override
     public String getTraitDescription() {
-        return "Zawsze dba o płynne ruszanie i hamowanie."; // Tu możesz wpisać dowolny krótki opis
+        return "Dba o płynne ruszanie i hamowanie, obniżając zużycie energii oraz paliwa.";
     }
 
     @Override

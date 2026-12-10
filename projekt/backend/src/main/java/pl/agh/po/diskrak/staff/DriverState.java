@@ -1,3 +1,9 @@
-package pl.agh.po.diskrak.network;
+package pl.agh.po.diskrak.staff;
 
-// tutaj się da ewentualny import
+public enum DriverState {
+    RESTING,
+    ON_DUTY_DRIVING,
+    ON_MANDATORY_BREAK,
+    OVERTIME,
+    REFUSED_TO_WORK
+}
