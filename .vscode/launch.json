@@ -6,6 +6,20 @@
   "configurations": [
     {
       "type": "java",
+      "name": "SamochodApp",
+      "request": "launch",
+      "mainClass": "agh.po.symulatorgui.SamochodApp",
+      "projectName": "lab"
+    },
+    {
+      "type": "java",
+      "name": "Launcher",
+      "request": "launch",
+      "mainClass": "agh.po.symulatorgui.Launcher",
+      "projectName": "lab"
+    },
+    {
+      "type": "java",
       "name": "Zoo",
       "request": "launch",
       "mainClass": "agh.po.lab4.zadania.Zoo",

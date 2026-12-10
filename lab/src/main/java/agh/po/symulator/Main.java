@@ -4,7 +4,7 @@ public class Main {
 
     public static void main(String[] args) {
         Samochod samochod = new Samochod();
-        System.out.println(samochod);
+        System.out.println(samochod.getOpisStanu());
 
         samochod.jedz(5);
         System.out.println("Silnik wylaczony, x = " + samochod.getX());
@@ -25,7 +25,7 @@ public class Main {
         System.out.println("Bieg 1:");
         for (int i = 1; i <= 3; i++) {
             samochod.jedz(1);
-            System.out.println(samochod);
+            System.out.println(samochod.getOpisStanu());
         }
 
         samochod.sprzeglo();
@@ -34,7 +34,7 @@ public class Main {
         System.out.println("Bieg 2:");
         for (int i = 1; i <= 3; i++) {
             samochod.jedz(1);
-            System.out.println(samochod);
+            System.out.println(samochod.getOpisStanu());
         }
 
         samochod.dodajGazu(100000);
@@ -46,6 +46,6 @@ public class Main {
 
         samochod.silnik();
         samochod.jedz(5);
-        System.out.println(samochod);
+        System.out.println(samochod.getOpisStanu());
     }
 }
