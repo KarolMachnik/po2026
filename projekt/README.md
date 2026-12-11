@@ -84,11 +84,11 @@ cd backend
 | --- | --- | --- | --- |
 | 1 | Baza danych SQL i seed Krakowa | Karol Machnik | gotowe |
 | 2 | Graf miasta i kreator sieci | Karol Machnik | gotowe |
-| 3 | Flota, sklep taborowy i budżet | Hubert Śliwa | do zrobienia |
-| 4 | Kadry, karty kierowców i tachograf | Hubert Śliwa | do zrobienia |
+| 3 | Flota, sklep taborowy i budżet | Hubert Śliwa | gotowe |
+| 4 | Kadry, karty kierowców i tachograf | Hubert Śliwa | gotowe |
 | 5 | Silnik symulacji i mapa live | Karol Machnik | do zrobienia |
-| 6 | Modularny system wypadków | Hubert Śliwa | do zrobienia |
-| 7 | Grywalizacja, dzielnice i Spotted MPK | Hubert Śliwa | do zrobienia |
+| 6 | Modularny system wypadków | Hubert Śliwa | gotowe |
+| 7 | Grywalizacja, dzielnice i Spotted MPK | Hubert Śliwa | gotowe |
 | 8 | Inteligentny asystent | Karol Machnik | do zrobienia |
 | 9 | Save/Load i analityka słupkowa | Karol Machnik | do zrobienia |
 | 10 | Frontend Next.js i HeroUI | Karol Machnik | do zrobienia |
