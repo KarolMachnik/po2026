@@ -1,6 +1,9 @@
 package agh.po.symulator;
 
-public class Samochod {
+import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
+
+public class Samochod extends Thread {
 
     protected String model;
     protected String rejestracja;
@@ -10,6 +13,9 @@ public class Samochod {
     protected Sprzeglo sprzeglo;
     protected Pozycja pozycja;
 
+    private final List<SamochodListener> listeners = new CopyOnWriteArrayList<>();
+    private volatile Pozycja cel;
+
     public Samochod() {
         this.model = "Toyota Corolla";
         this.rejestracja = "KR 1234 AB";
@@ -18,6 +24,8 @@ public class Samochod {
         this.sprzeglo = new Sprzeglo("Corolla", "S1");
         this.skrzynia = new SkrzyniaBiegow("Toyota", "M5", 5, sprzeglo);
         this.pozycja = new Pozycja();
+        setDaemon(true);
+        start();
     }
 
     public Samochod(String model, String rejestracja, double waga, Silnik silnik, SkrzyniaBiegow skrzynia) {
@@ -28,6 +36,43 @@ public class Samochod {
         this.skrzynia = skrzynia;
         this.sprzeglo = skrzynia.getSprzeglo();
         this.pozycja = new Pozycja();
+        setDaemon(true);
+        start();
+    }
+
+    public void addListener(SamochodListener l) {
+        listeners.add(l);
+    }
+
+    public void removeListener(SamochodListener l) {
+        listeners.remove(l);
+    }
+
+    private void notifyListeners() {
+        for (SamochodListener l : listeners) {
+            l.update();
+        }
+    }
+
+    public void jedzDo(Pozycja nowyCel) {
+        this.cel = nowyCel;
+    }
+
+    @Override
+    public void run() {
+        double dt = 0.1;
+        while (true) {
+            Pozycja docelowa = cel;
+            if (docelowa != null && getPredkosc() > 0 && !pozycja.rowna(docelowa)) {
+                pozycja.przemiesc(dt, getPredkosc(), docelowa);
+                notifyListeners();
+            }
+            try {
+                Thread.sleep(100);
+            } catch (InterruptedException e) {
+                return;
+            }
+        }
     }
 
     void silnik() {
@@ -46,24 +91,38 @@ public class Samochod {
         if (!silnik.isWlaczony()) {
             silnik.silnik();
         }
+        notifyListeners();
     }
 
     public void wylacz() {
         if (silnik.isWlaczony()) {
             silnik.silnik();
         }
+        notifyListeners();
     }
 
     public void wcisnijSprzeglo() {
         if (!sprzeglo.isWcisniete()) {
             sprzeglo.sprzeglo();
         }
+        notifyListeners();
     }
 
     public void zwolnijSprzeglo() {
         if (sprzeglo.isWcisniete()) {
             sprzeglo.sprzeglo();
         }
+        notifyListeners();
+    }
+
+    public void zwiekszBieg() throws ZmianaBieguException {
+        skrzynia.zwiekszBieg();
+        notifyListeners();
+    }
+
+    public void zmniejszBieg() throws ZmianaBieguException {
+        skrzynia.zmniejszBieg();
+        notifyListeners();
     }
 
     boolean zmienBieg(int bieg) {
@@ -72,10 +131,12 @@ public class Samochod {
 
     public void dodajGazu(int obroty) {
         silnik.zmienObroty(obroty);
+        notifyListeners();
     }
 
     public void ujmijGazu(int obroty) {
         silnik.zmienObroty(-obroty);
+        notifyListeners();
     }
 
     public double getPredkosc() {

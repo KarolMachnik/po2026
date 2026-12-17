@@ -3,28 +3,33 @@ package agh.po.symulatorgui;
 import agh.po.symulator.Komponent;
 import agh.po.symulator.Pozycja;
 import agh.po.symulator.Samochod;
+import agh.po.symulator.SamochodListener;
 import agh.po.symulator.Silnik;
 import agh.po.symulator.SkrzyniaBiegow;
 import agh.po.symulator.Sprzeglo;
 import agh.po.symulator.ZmianaBieguException;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.util.List;
 
-public class SamochodController {
+public class SamochodController implements SamochodListener {
 
     private static final int KROK_GAZU = 500;
-    private static final int KROKI_JAZDY = 10;
-    private static final double DT_JAZDY = 5;
 
     @FXML private ComboBox<Samochod> carComboBox;
     @FXML private Button addCarButton;
@@ -78,87 +83,110 @@ public class SamochodController {
                 new Silnik("Mielec", "Sila Podkarpacia", 20000),
                 new SkrzyniaBiegow("Bury", "Titan-39300", 30, new Sprzeglo("Bury", "Giant-1"))));
 
-
         carComboBox.setItems(samochody);
-        carComboBox.getSelectionModel().selectFirst();
-        samochod = carComboBox.getSelectionModel().getSelectedItem();
 
-        carComboBox.setOnAction(event -> {
-            samochod = carComboBox.getSelectionModel().getSelectedItem();
-            refresh();
-        });
+        carComboBox.setOnAction(event ->
+                ustawAktywny(carComboBox.getSelectionModel().getSelectedItem()));
 
-        mapPane.setOnMouseClicked(this::onMapClicked);
+        mapPane.setOnMousePressed(this::onMapClicked);
+        mapPane.setOnMouseDragged(this::onMapClicked);
 
         carImageView.setTranslateX(0);
         carImageView.setTranslateY(0);
+
+        carComboBox.getSelectionModel().selectFirst();
+        ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
+    }
+
+    @Override
+    public void update() {
+        Platform.runLater(this::refresh);
+    }
+
+    private void ustawAktywny(Samochod nowy) {
+        if (samochod != null) {
+            samochod.removeListener(this);
+        }
+        samochod = nowy;
+        if (samochod != null) {
+            samochod.addListener(this);
+        }
         refresh();
     }
 
     @FXML
     private void onStartButton() {
         samochod.wlacz();
-        refresh();
     }
 
     @FXML
     private void onStopButton() {
         samochod.wylacz();
-        refresh();
     }
 
     @FXML
     private void onDodajGazuButton() {
         samochod.dodajGazu(KROK_GAZU);
-        refresh();
     }
 
     @FXML
     private void onUjmijGazuButton() {
         samochod.ujmijGazu(KROK_GAZU);
-        refresh();
     }
 
     @FXML
     private void onBiegUpButton() {
         try {
-            samochod.getSkrzynia().zwiekszBieg();
+            samochod.zwiekszBieg();
         } catch (ZmianaBieguException e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onBiegDownButton() {
         try {
-            samochod.getSkrzynia().zmniejszBieg();
+            samochod.zmniejszBieg();
         } catch (ZmianaBieguException e) {
             pokazBlad(e.getMessage());
         }
-        refresh();
     }
 
     @FXML
     private void onWcisnijSprzegloButton() {
         samochod.wcisnijSprzeglo();
-        refresh();
     }
 
     @FXML
     private void onZwolnijSprzegloButton() {
         samochod.zwolnijSprzeglo();
-        refresh();
     }
 
     @FXML
     private void onJedzDoCeluButton() {
+        if (samochod == null) {
+            return;
+        }
         if (samochod.getPredkosc() == 0) {
             pokazBlad("Samochód stoi. Włącz silnik, wrzuć bieg i zwolnij sprzęgło.");
             return;
         }
-        samochod.jedzDoCelu(cel, KROKI_JAZDY, DT_JAZDY);
-        refresh();
+        samochod.jedzDo(cel);
+    }
+
+    @FXML
+    private void onAddCarButton() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("dodaj-samochod-view.fxml"));
+            Stage stage = new Stage();
+            stage.setScene(new Scene(loader.load()));
+            stage.setTitle("Dodaj nowy samochód");
+            DodajSamochodController ctrl = loader.getController();
+            ctrl.setMainController(this);
+            stage.show();
+        } catch (IOException e) {
+            pokazBlad("Nie udało się otworzyć okna dodawania: " + e.getMessage());
+        }
     }
 
     @FXML
@@ -168,20 +196,41 @@ public class SamochodController {
             return;
         }
         samochody.remove(wybrany);
+        wybrany.interrupt();
         if (samochody.isEmpty()) {
             carComboBox.getSelectionModel().clearSelection();
-            samochod = null;
+            ustawAktywny(null);
         } else {
             carComboBox.getSelectionModel().selectFirst();
-            samochod = carComboBox.getSelectionModel().getSelectedItem();
+            ustawAktywny(carComboBox.getSelectionModel().getSelectedItem());
         }
-        refresh();
+    }
+
+    public void dodajSamochod(Samochod nowy) {
+        samochody.add(nowy);
+        carComboBox.getSelectionModel().select(nowy);
+        ustawAktywny(nowy);
+    }
+
+    public boolean czyRejestracjaZajeta(String rejestracja) {
+        for (Samochod s : samochody) {
+            if (s.getRejestracja().equalsIgnoreCase(rejestracja)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void onMapClicked(MouseEvent event) {
+        if (event.getButton() != MouseButton.PRIMARY && !event.isPrimaryButtonDown()) {
+            return;
+        }
         double x = event.getX() - carImageView.getLayoutX() - carImageView.getBoundsInLocal().getWidth() / 2;
         double y = event.getY() - carImageView.getLayoutY() - carImageView.getBoundsInLocal().getHeight() / 2;
         cel = new Pozycja(x, y);
+        if (samochod != null) {
+            samochod.jedzDo(cel);
+        }
         refresh();
     }
 

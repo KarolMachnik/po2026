@@ -45,6 +45,11 @@ public class Pozycja{
         return y;
     }
 
+    public boolean rowna(Pozycja inna) {
+        double eps = 0.5;
+        return Math.abs(x - inna.x) < eps && Math.abs(y - inna.y) < eps;
+    }
+
     String getPozycja() {
         return "x: " + x + ", y: " + y;
     }
