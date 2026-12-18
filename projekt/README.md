@@ -91,7 +91,7 @@ cd backend
 | 7 | Grywalizacja, dzielnice i Spotted MPK | Hubert Śliwa | gotowe |
 | 8 | Inteligentny asystent | Karol Machnik | do zrobienia |
 | 9 | Save/Load i analityka słupkowa | Karol Machnik | do zrobienia |
-| 10 | Frontend Next.js i HeroUI | Karol Machnik | do zrobienia |
+| 10 | Frontend Next.js i HeroUI | Karol Machnik | gotowe |
 | 11 | Prezentacja projektu | Hubert Śliwa | do zrobienia |
 
 Szczegóły każdego epiku: [EPIKI.md](EPIKI.md). Diagramy: [uml/](uml/README.md).
