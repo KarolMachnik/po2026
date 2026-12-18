@@ -1,0 +1,15 @@
+export const MAP_COLORS = {
+  tram: "#3fd4ef",
+  bus: "#f24fc0",
+  diesel: "#eda866",
+  reroute: "#4ade80",
+  incident: "#f4475b",
+  warning: "#f5c04a",
+  power: "#f59e0b",
+  congestion: "#fb923c",
+  stop: "#d7e3f0",
+  stopStroke: "#0b111a",
+  preview: "#3fd4ef",
+  previewBus: "#f5d04a",
+  custom: "#4ade80",
+};
