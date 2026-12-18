@@ -1,4 +1,4 @@
-# DisKrak — pulpit dyspozytora (Epic 10)
+# DisKrak - pulpit dyspozytora (Epic 10)
 
 Interfejs webowy dyspozytorni MPK Kraków: Next.js 16 (App Router, TypeScript), HeroUI v3, Leaflet, Recharts
 i STOMP over WebSocket. Działa z prawdziwym backendem Spring Boot albo z dołączoną **makietą** (`sandbox/`),
@@ -62,21 +62,21 @@ oczekuje interfejs: [KONTRAKT-API.md](KONTRAKT-API.md).
 | `BACKEND_URL` | `http://localhost:8080` | adres REST backendu (po stronie serwera Next.js) |
 | `NEXT_PUBLIC_WS_URL` | `ws://<host>:8080/ws-diskrak` | endpoint STOMP |
 | `NEXT_PUBLIC_TILE_URL` | Stadia Alidade Smooth Dark | własne kafelki mapy (Stadia działa bez klucza na localhost; przy błędach mapa sama przełącza się na Esri Dark Gray) |
-| `NEXT_PUBLIC_DISKRAK_SANDBOX` | — | `1` włącza zdalne sterowanie interfejsem z konsoli |
+| `NEXT_PUBLIC_DISKRAK_SANDBOX` | - | `1` włącza zdalne sterowanie interfejsem z konsoli |
 
 ## Co jest w interfejsie
 
-- **HUD** — budżet z bilansem godzinowym, ocena 0–100 z rangą i dotacją, zegar symulacji, prędkość
+- **HUD** - budżet z bilansem godzinowym, ocena 0–100 z rangą i dotacją, zegar symulacji, prędkość
   (Pauza/1×/5×/15×), przyciski sklepu, słupków i zapisu, stan połączenia.
-- **Lewy panel** — Asystent AI (karty z pewnością, komendami, kosztem i wpływem na dzielnice; zatwierdzanie,
+- **Lewy panel** - Asystent AI (karty z pewnością, komendami, kosztem i wpływem na dzielnice; zatwierdzanie,
   odrzucanie i cofanie z historii rozkazów), Kreator sieci (podgląd tras z czasami i wąskimi gardłami, budowa
   przystanku kliknięciem w odcinek, rysowanie linii zastępczej kliknięciami przystanków), Kadry (wyszukiwarka,
   filtry, Karta Informacyjna Kierowcy MPK z tachografem, przerwa, podmiana, zwolnienie).
-- **Mapa** — sieć tramwajowa i drogowa, pojazdy na żywo, blokady i awarie zasilania, plan asystenta, inspektor
+- **Mapa** - sieć tramwajowa i drogowa, pojazdy na żywo, blokady i awarie zasilania, plan asystenta, inspektor
   pojazdu, warstwy, wyśrodkowanie.
-- **Prawy panel** — nastroje dzielnic (wagi wrażliwości w podpowiedzi), Spotted: MPK Kraków na żywo, panel
+- **Prawy panel** - nastroje dzielnic (wagi wrażliwości w podpowiedzi), Spotted: MPK Kraków na żywo, panel
   5 scenariuszy i aktywne zdarzenia.
-- **Okna** — sklep taborowy z historią transakcji, 4 wykresy słupkowe Recharts, sloty zapisu z potwierdzeniem
+- **Okna** - sklep taborowy z historią transakcji, 4 wykresy słupkowe Recharts, sloty zapisu z potwierdzeniem
   wczytania.
 
 Skróty: `Spacja` pauza, `1/2/3` prędkość, `Q/W/E` zakładki, `T` sklep, `R` słupki, `Z` zapis, `Esc` anuluj.
